@@ -137,10 +137,13 @@ if(SPIRV_REFLECT_SHARED_LIB)
     target_include_directories(spirv-reflect-shared
                                PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
+    target_compile_definitions(spirv-reflect-shared PUBLIC SPIRV_REFLECT_SHARED)
+
     set_target_properties(spirv-reflect-shared PROPERTIES
                           OUTPUT_NAME spirv-reflect
                           PUBLIC_HEADER "${CMAKE_CURRENT_SOURCE_DIR}/spirv_reflect.h"
-                          WINDOWS_EXPORT_ALL_SYMBOLS ON)
+                          RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+                          C_VISIBILITY_PRESET hidden)
 
     if(SPIRV_REFLECT_INSTALL)
         install(TARGETS spirv-reflect-shared
